@@ -1,10 +1,8 @@
 
 def f(x):
     return x**3 - x - 2
-
 def df(x):
     return 3 * x**2 - 1
-
 a = 1.0
 b = 2.0
 eps = 1e-3
@@ -21,7 +19,7 @@ for k in range(1, 4):
         cb = m
     else:
         ca = m
-def bisect_by_arg():
+def bisect_arg():
     la = a
     lb = b
     it = 0
@@ -35,7 +33,7 @@ def bisect_by_arg():
         else:
             la = lm
 
-def bisect_by_func():
+def bisect_func():
     la = a
     lb = b
     it = 0
@@ -49,15 +47,15 @@ def bisect_by_func():
         else:
             la = lm
 
-res_arg = bisect_by_arg()
+res_arg = bisect_arg()
 it_arg = res_arg[0]
 x_arg = res_arg[1]
 
-res_func = bisect_by_func()
+res_func = bisect_func()
 it_func = res_func[0]
 x_func = res_func[1]
-print("3. |b-a|<eps:", it_arg, "итер., x =", round(x_arg, 6))
-print("   |f(m)|<eps:", it_func, "итер., x =", round(x_func, 6))
+print("3. b-a <eps:", it_arg, "итер., x =", round(x_arg, 6))
+print("   f(m) <eps:", it_func, "итер., x =", round(x_func, 6))
 m_round = round(m, 2)
 abs_err = abs(m - m_round)
 rel_err = abs_err / abs(m_round)
